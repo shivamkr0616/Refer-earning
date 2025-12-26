@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refer Earning - Get ₹100 Cashback</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: gradientBG 15s ease infinite;
+            background-size: 400% 400%;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 30px 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-20px, -20px) rotate(360deg); }
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+            to { text-shadow: 0 0 20px rgba(255,255,255,0.8); }
+        }
+        
+        .logo-icon {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .header h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .cashback-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            margin-top: 10px;
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+        
+        .content {
+            padding: 30px 25px;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transform: translateZ(20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .form-container:hover {
+            transform: translateZ(30px);
+        }
+        
+        .form-group {
+            margin-bottom: 22px;
+            position: relative;
+        }
+        
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #333;
+            font-size: 15px;
+        }
+        
+        .form-icon {
+            color: #6a11cb;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #6a11cb;
+            background: white;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .form-input:hover {
+            border-color: #b3bdc7;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+            box-shadow: 0 10px 20px rgba(106, 17, 203, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(106, 17, 203, 0.4);
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .submit-btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% { transform: scale(0, 0); opacity: 0.5; }
+            100% { transform: scale(40, 40); opacity: 0; }
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: 2px solid #155724;
+            color: #155724;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            margin-bottom: 25px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+            box-shadow: 0 10px 20px rgba(21, 87, 36, 0.1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .success-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: checkmark 0.5s ease;
+        }
+        
+        @keyframes checkmark {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .redirecting {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2575fc;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            animation: blink 1.5s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .instructions {
+            background: #f8f9fa;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9ecef;
+        }
+        
+        .instructions h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        
+        .steps li {
+            counter-increment: step-counter;
+            margin-bottom: 18px;
+            padding-left: 45px;
+            position: relative;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.5;
+            transition: all 0.3s ease;
+        }
+        
+        .steps li:hover {
+            color: #333;
+            transform: translateX(5px);
+        }
+        
+        .steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 4px 8px rgba(106, 17, 203, 0.2);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #e9ecef;
+            font-weight: 500;
+        }
+        
+        .footer-logo {
+            font-weight: 800;
+            color: #6a11cb;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        
+        .note {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 14px;
+            border-left: 4px solid #ffc107;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            animation: slideInRight 0.5s ease;
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .note-icon {
+            color: #ffc107;
+            font-size: 20px;
+            flex-shrink: 0;
+            animation: wiggle 2s infinite;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #6a11cb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .floating-icons {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-icon {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.3);
+            animation: floatAround 20s linear infinite;
+        }
+        
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, 50px) rotate(90deg); }
+            50% { transform: translate(50px, 100px) rotate(180deg); }
+            75% { transform: translate(-50px, 50px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-icons">
+        <div class="floating-icon" style="top:10%; left:5%; animation-delay: 0s;"><i class="fas fa-rupee-sign"></i></div>
+        <div class="floating-icon" style="top:20%; left:85%; animation-delay: -5s;"><i class="fas fa-gift"></i></div>
+        <div class="floating-icon" style="top:70%; left:10%; animation-delay: -10s;"><i class="fas fa-wallet"></i></div>
+        <div class="floating-icon" style="top:80%; left:80%; animation-delay: -15s;"><i class="fas fa-coins"></i></div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-money-bill-wave logo-icon"></i>
+                Refer Earning
+            </div>
+            <h2>Complete Simple Task</h2>
+            <div class="cashback-badge">₹100 Cashback</div>
+        </div>
+        
+        <div class="content">
+            <div class="form-container">
+                <form id="userForm">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user form-icon"></i>
+                            Full Name
+                        </label>
+                        <input type="text" id="userName" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-envelope form-icon"></i>
+                            Email Address
+                        </label>
+                        <input type="email" id="userEmail" class="form-input" placeholder="Enter your email address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-qrcode form-icon"></i>
+                            UPI ID
+                        </label>
+                        <input type="text" id="upiId" class="form-input" placeholder="e.g. username@upi" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit & Get ₹100 Cashback
+                    </button>
+                </form>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Processing your details...</p>
+                </div>
+            </div>
+            
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle success-icon"></i>
+                <h3>Cashback Activated Successfully!</h3>
+                <p>Your ₹100 cashback has been activated and details have been recorded.</p>
+                <div class="redirecting" id="redirectingText">
+                    <i class="fas fa-sync-alt fa-spin"></i>
+                    REDIRECTING TO OFFER......
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-list-check"></i> How to Complete This Offer?</h3>
+                <ul class="steps">
+                    <li><strong>Enter your details and UPI ID, then click Submit.</strong></li>
+                    <li><strong>Install & Register using basic details. You will receive ₹1 instantly in your UPI.</strong></li>
+                    <li><strong>Open account using Aadhar and Pan number. Complete KYC and wait for approval.</strong></li>
+                    <li><strong>Done! Get ₹100 cashback instantly to the same UPI ID.</strong></li>
+                    <li><strong>This offer can be used unlimited times!</strong></li>
+                </ul>
+                <p style="text-align: center; font-style: italic; margin-top: 15px; color: #666; font-size: 14px;">
+                    <i class="fas fa-arrow-down"></i> Scroll down to view all steps
+                </p>
+            </div>
+            
+            <div class="note">
+                <i class="fas fa-info-circle note-icon"></i>
+                <div>
+                    <strong>Important:</strong> This offer is valid for a limited time only. 
+                    Complete the registration process fully to receive your cashback. 
+                    Your information is secure and will only be used for cashback processing.
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-logo">REFER EARNING </div>
+            <p>Secure & Verified Cashback Platform</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add floating icons dynamically
+            const floatingIconsContainer = document.querySelector('.floating-icons');
+            const icons = ['fa-rupee-sign', 'fa-gift', 'fa-wallet', 'fa-coins', 'fa-money-bill', 'fa-credit-card', 'fa-piggy-bank', 'fa-chart-line'];
+            
+            for(let i = 0; i < 8; i++) {
+                const icon = document.createElement('div');
+                icon.className = 'floating-icon';
+                icon.style.top = `${Math.random() * 90}%`;
+                icon.style.left = `${Math.random() * 90}%`;
+                icon.style.animationDelay = `-${Math.random() * 20}s`;
+                icon.innerHTML = `<i class="fas ${icons[i]}"></i>`;
+                floatingIconsContainer.appendChild(icon);
+            }
+            
+            // Form submission
+            document.getElementById('userForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const userName = document.getElementById('userName').value.trim();
+                const userEmail = document.getElementById('userEmail').value.trim();
+                const upiId = document.getElementById('upiId').value.trim();
+                const submitBtn = document.getElementById('submitBtn');
+                const loading = document.getElementById('loading');
+                const successMessage = document.getElementById('successMessage');
+                const redirectingText = document.getElementById('redirectingText');
+                
+                // Validation
+                if (!userName || userName.length < 2) {
+                    alert('Please enter your full name (minimum 2 characters)');
+                    return;
+                }
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(userEmail)) {
+                    alert('Please enter a valid email address');
+                    return;
+                }
+                
+                const upiRegex = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
+                if (!upiRegex.test(upiId)) {
+                    alert('Please enter a valid UPI ID (e.g., username@upi)');
+                    return;
+                }
+                
+                // Show loading, hide form
+                document.getElementById('userForm').style.display = 'none';
+                loading.style.display = 'block';
+                
+                // Send data to Telegram bot
+                sendToTelegram(userName, userEmail, upiId);
+                
+                // Show success after 2 seconds
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    
+                    // Redirect after 4 seconds
+                    setTimeout(() => {
+                        redirectingText.innerHTML = '<i class="fas fa-rocket"></i> REDIRECTING TO OFFER......';
+                        window.location.href = 'https://angel-one.onelink.me/Wjgr/6oe93hlg';
+                    }, 4000);
+                }, 2000);
+            });
+            
+            // Function to send data to Telegram bot
+            function sendToTelegram(name, email, upi) {
+                // Telegram Bot API details
+                const botToken = '8381065298:AAEBYKkDDOsT2bw0P81MRDG6ftX2f95PRE8';
+                const chatId = '6764930424';
+                
+                // Message to send
+                const message = `🚀 *New Referral Submission* 🚀
+                
+📛 *Name:* ${name}
+📧 *Email:* ${email}
+💰 *UPI ID:* ${upi}
+🌐 *Website:* Refer Earning
+⏰ *Time:* ${new Date().toLocaleString()}
+                
+✅ *Cashback Amount:* ₹100
+🔗 *Referral Link:* https://angel-one.onelink.me/Wjgr/6oe93hlg`;
+                
+                // Encode the message for URL
+                const encodedMessage = encodeURIComponent(message);
+                
+                // Create Telegram API URL
+                const telegramApiUrl = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodedMessage}&parse_mode=Markdown`;
+                
+                // Send request to Telegram using fetch API
+                fetch(telegramApiUrl)
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('Data sent to Telegram successfully:', data);
+                    })
+                    .catch(error => {
+                        console.error('Error sending to Telegram:', error);
+                        // Continue even if Telegram fails
+                    });
+            }
+            
+            // Add hover effect to form inputs
+            const formInputs = document.querySelectorAll('.form-input');
+            formInputs.forEach(input => {
+                input.addEventListener('mouseenter', function() {
+                    this.parentElement.querySelector('.form-icon').style.transform = 'scale(1.2)';
+                    this.parentElement.querySelector('.form-icon').style.color = '#2575fc';
+                });
+                
+                input.addEventListener('mouseleave', function() {
+                    this.parentElement.querySelector('.form-icon').style.transform = 'scale(1)';
+                    this.parentElement.querySelector('.form-icon').style.color = '#6a11cb';
+                });
+            });
+            
+            // Add animation to steps on hover
+            const steps = document.querySelectorAll('.steps li');
+            steps.forEach(step => {
+                step.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(8px)';
+                });
+                
+                step.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
